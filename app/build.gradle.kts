@@ -4,7 +4,7 @@ plugins {
     id("com.android.application")
 }
 
-val appVersionName = "2.0.1"
+val appVersionName = "2.2.0"
 
 /** X.Y.Z -> X*10000 + Y*100 + Z, so versionCode always grows with versionName. */
 fun versionCodeOf(versionName: String): Int {

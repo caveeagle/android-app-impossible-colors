@@ -30,4 +30,15 @@
         android:layout_gravity="top|end"
         android:text="@string/exit"
         android:textAllCaps="false" />
+
+    <!-- Colour picker of the matching mode; height is set in code (70% of the screen). -->
+    <org.caveeagle.impossiblecolors.QuarterTurnLayout
+        android:id="@+id/picker"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start|center_vertical"
+        android:visibility="gone">
+
+        <include layout="@layout/picker" />
+    </org.caveeagle.impossiblecolors.QuarterTurnLayout>
 </FrameLayout>

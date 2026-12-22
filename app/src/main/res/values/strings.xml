@@ -9,4 +9,20 @@
     <string name="back">Back</string>
     <string name="info_title">Impossible Colors (Forbidden Colors)</string>
     <string name="logo">Logo</string>
+    <string name="match_mode">Match Mode</string>
+    <string name="match_mode_on">Match mode on</string>
+    <string name="match_mode_off">Match mode off</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Brightness</string>
+    <string name="reset">Reset</string>
+    <string name="reset_short">R</string>
+    <string name="reset_confirm">Reset to the original color?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="export">Export</string>
+    <string name="export_done">Exported to Download/%1$s</string>
+    <string name="export_failed">Export failed: %1$s</string>
+    <string name="export_no_permission">Export needs access to files</string>
+    <string name="rgb_format">R %1$d | G %2$d | B %3$d</string>
 </resources>

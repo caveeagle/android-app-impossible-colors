@@ -25,6 +25,29 @@ Kotlin port of the Kivy app <https://github.com/caveeagle/android-app-impossible
 - **About** (75% × 75%): centred text from `about.txt` (application, author, version from `BuildConfig.VERSION_NAME`), logo below, `Back`.
 - Every dialog also closes on an outside tap and on the system Back key.
 
+## Colour matching mode (since 2.1.0; layout of 2.1.1)
+- Menu button `Match Mode` toggles it; while the mode is on the button background is the highlight blue.
+  After a toggle the menu closes and a Toast says `Match mode on` / `Match mode off`. Not remembered
+  between launches.
+- The circles are frozen where they are (drag disabled). A tap anywhere on the drawing area (circles,
+  rectangle, empty space — not the top-bar buttons) opens the picker; with the picker open such a tap closes it.
+- Sample rectangle, fixed size and place: x from 0.79·w to 0.96·w (centred in the band right of the
+  circles); vertically centred, 58% of the height plus one square (side = rectangle width) at each end;
+  corner radius 8 dp. Filled with the pair's matched colour (default: `mix`, or `bottom` without `mix`).
+- Picker panel, laid out for a phone held **right edge up** (rectangle on top, circles left and right):
+  turned 90° clockwise (`QuarterTurnLayout`), on screen at the left edge — physically at the bottom —
+  70% of the screen height long, never reaching the rectangle (may cover the circles). Sliders Hue 0..360,
+  Saturation 0..100, Brightness 0..100; live text `R 9 | G 144 | B 42`. Bottom row (since 2.2.0): small
+  square `R` (reset to the default colour after a Yes/No confirmation dialog) and floppy-disk export button
+  in the left half, `Back` in the right half. Also closed by the system Back (OnBackInvokedCallback on API 33+)
+  and by Menu/Exit.
+- Export (since 2.2.0): all pairs as CSV `Download/impossible-colors-<date>_<time>.csv` — header line with app
+  version and time, then `pair;top;bottom;mix;matched` (`r,g,b` values, `-` = none). The colour being tuned
+  is saved first. Android 8.1-9: asks for WRITE_EXTERNAL_STORAGE; Android 10+: MediaStore, no permission.
+  Toast with the file name, or why it failed.
+- The matched colour is saved per pair when the picker closes: SharedPreferences `matched.<id>` (int);
+  equal to the default -> key removed.
+
 ## Exit
 - `Exit` saves `offset`, then `finishAndRemoveTask()`.
 - System Back on the main screen closes the app **without** saving `offset` (as in the original).
