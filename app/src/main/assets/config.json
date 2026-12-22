@@ -1,0 +1,8 @@
+[
+  {"id":"yb","title":"Yellow / Blue","top":[255,255,0],"bottom":[0,0,255],"mix":[9,144,42]},
+  {"id":"rg","title":"Red / Green","top":[255,0,0],"bottom":[0,255,0],"mix":[78,38,0]},
+  {"id":"rc","title":"Red / Cyan","top":[255,0,0],"bottom":[0,255,255],"mix":[170,0,85]},
+  {"id":"bw","title":"Blue / White","top":[0,0,255],"bottom":[255,255,200],"mix":[46,93,126]},
+  {"id":"vw","title":"Violet / Yellow","top":[128,0,255],"bottom":[255,255,0],"mix":[41,51,10]},
+  {"id":"mg","title":"Magenta / Green","top":[255,0,255],"bottom":[0,255,0],"mix":[25,96,26]}
+]

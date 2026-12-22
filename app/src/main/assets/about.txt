@@ -2,4 +2,4 @@ Application: [b]Impossible Colors[/b]
 
 Author: [b][i]caveeagle[/i][/b]
 
-Version: [b]1.4.0[/b]
+Version: [b]{version}[/b]

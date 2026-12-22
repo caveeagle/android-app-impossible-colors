@@ -1,5 +1,15 @@
-﻿misc_tips.doc
-dependencies/platform-26_r02.zip
-dependencies
-mix_files
-apk
+# Build output
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Machine-specific SDK path
+local.properties
+
+# IDE files
+.idea/
+*.iml
+
+# Python cache
+__pycache__/

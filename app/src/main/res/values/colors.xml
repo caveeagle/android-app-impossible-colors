@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Highlight of the current pair in the Colors list (Kivy's "pressed" blue). -->
+    <color name="selected">#2E9BD6</color>
+    <!-- Same grey as the theme's default buttons. -->
+    <color name="button_normal">#5A595B</color>
+</resources>

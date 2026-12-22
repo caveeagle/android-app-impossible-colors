@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Impossible Colors</string>
+    <string name="menu">Menu</string>
+    <string name="exit">Exit</string>
+    <string name="colors">Colors</string>
+    <string name="info">Info</string>
+    <string name="about">About</string>
+    <string name="back">Back</string>
+    <string name="info_title">Impossible Colors (Forbidden Colors)</string>
+    <string name="logo">Logo</string>
+</resources>
