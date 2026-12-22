@@ -41,10 +41,11 @@ Kotlin port of the Kivy app <https://github.com/caveeagle/android-app-impossible
   square `R` (reset to the default colour after a Yes/No confirmation dialog) and floppy-disk export button
   in the left half, `Back` in the right half. Also closed by the system Back (OnBackInvokedCallback on API 33+)
   and by Menu/Exit.
-- Export (since 2.2.0): all pairs as CSV `Download/impossible-colors-<date>_<time>.csv` — header line with app
-  version and time, then `pair;top;bottom;mix;matched` (`r,g,b` values, `-` = none). The colour being tuned
-  is saved first. Android 8.1-9: asks for WRITE_EXTERNAL_STORAGE; Android 10+: MediaStore, no permission.
-  Toast with the file name, or why it failed.
+- Export (since 2.2.0; location chooser since 2.2.1): all pairs as CSV — header line with app version and
+  time, then `pair;top;bottom;mix;matched` (`r,g,b` values, `-` = none). The colour being tuned is saved first.
+  The system "Save as" dialog (ACTION_CREATE_DOCUMENT) asks where to save, suggesting
+  `impossible-colors-<date>_<time>.csv`; no storage permission. Cancel does nothing; afterwards a Toast shows the
+  saved file name or why it failed.
 - The matched colour is saved per pair when the picker closes: SharedPreferences `matched.<id>` (int);
   equal to the default -> key removed.
 

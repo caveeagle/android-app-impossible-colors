@@ -21,8 +21,7 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="export">Export</string>
-    <string name="export_done">Exported to Download/%1$s</string>
+    <string name="export_done">Exported: %1$s</string>
     <string name="export_failed">Export failed: %1$s</string>
-    <string name="export_no_permission">Export needs access to files</string>
     <string name="rgb_format">R %1$d | G %2$d | B %3$d</string>
 </resources>

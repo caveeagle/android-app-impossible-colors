@@ -1,11 +1,11 @@
 package org.caveeagle.impossiblecolors
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.app.Dialog
-import android.content.pm.PackageManager
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -255,35 +255,35 @@ class MainActivity : Activity() {
         show(dialog, dp(320), WRAP_CONTENT)
     }
 
+    /** Asks where to save the CSV (system "Save as" dialog); the file is written in onActivityResult. */
     private fun exportMatches() {
-        val needsPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
-            checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-        if (needsPermission) {
-            requestPermissions(arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), REQUEST_EXPORT_PERMISSION)
-            return
-        }
         // The colour being tuned right now belongs in the file too.
         circles.pair?.let { if (picker.visibility == View.VISIBLE) saveMatchedColor(it, pickerColor) }
-        val now = Date()
-        val name = MatchExport.fileName(now)
-        val text = MatchExport.csv(pairs, ::savedMatchedColor, BuildConfig.VERSION_NAME, now)
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType(MatchExport.MIME_TYPE)
+            .putExtra(Intent.EXTRA_TITLE, MatchExport.fileName(Date()))
+        try {
+            startActivityForResult(intent, REQUEST_EXPORT_FILE)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, getString(R.string.export_failed, e.message), Toast.LENGTH_LONG).show()
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data
+        if (requestCode != REQUEST_EXPORT_FILE || resultCode != RESULT_OK || uri == null) return
+        val text = MatchExport.csv(pairs, ::savedMatchedColor, BuildConfig.VERSION_NAME, Date())
         val message = try {
-            MatchExport.save(this, name, text)
-            getString(R.string.export_done, name)
+            MatchExport.write(this, uri, text)
+            getString(R.string.export_done, MatchExport.displayName(this, uri) ?: uri.lastPathSegment)
         } catch (e: IOException) {
+            getString(R.string.export_failed, e.message)
+        } catch (e: SecurityException) {
             getString(R.string.export_failed, e.message)
         }
         Toast.makeText(this, message, Toast.LENGTH_LONG).show()
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode != REQUEST_EXPORT_PERMISSION) return
-        if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
-            exportMatches()
-        } else {
-            Toast.makeText(this, R.string.export_no_permission, Toast.LENGTH_LONG).show()
-        }
     }
 
     private fun showPickerColor(color: Int) {
@@ -386,6 +386,6 @@ class MainActivity : Activity() {
         const val TEXT_SIZE_SP = 16f
         const val KEY_MATCHED_PREFIX = "matched."
         const val PERCENT_MAX = 100f
-        const val REQUEST_EXPORT_PERMISSION = 1
+        const val REQUEST_EXPORT_FILE = 1
     }
 }
